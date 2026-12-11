@@ -1,9 +1,6 @@
 <?php
 class PluginI18nTranslate_v1{
   public $path = null;
-  /**
-   <p>Set in param events/document_render_string in theme settings.yml.</p>
-   */
   public static function event_translate_string($value, $string, $element){
     $i18n = new PluginI18nTranslate_v1();
     $string = $i18n->translateFromTheme($string);
@@ -78,26 +75,28 @@ class PluginI18nTranslate_v1{
      * Skip translation.
      */
     if(wfGlobals::get('settings/plugin/i18n/translate_v1/settings/disabled')==true){
+      /**
+       *
+       */
+      if($replace){
+        foreach ($replace as $key => $value) {
+          if(is_array($value)){
+            continue;
+          }
+          $innerHTML = wfPhpfunc::str_replace($key, $value, $innerHTML);
+        }
+      }
+      /**
+       * 
+       */
       return $innerHTML;
     }
     /**
      * 
      */
-
-    if($innerHTML=='July'){
-      // wfHelp::print(PluginI18nTranslate_v1::event_translate_string_issue($innerHTML));
-      // exit($innerHTML);
-    }
-
     if(PluginI18nTranslate_v1::event_translate_string_issue($innerHTML)){
       return $innerHTML;
     }
-
-    // if($innerHTML=='July'){
-    //   exit($innerHTML);
-    // }
-
-
     /**
      * 
      */

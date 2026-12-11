@@ -1,5 +1,8 @@
-version: 1.13.3
+version: 1.13.4
 history:
+  1.13.4:
+    date: '2026-12-11'
+    title: 'Handle if i18n is disabled'
   1.13.3:
     date: '2024-02-13'
     title: 'Element small'
